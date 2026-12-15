@@ -6,38 +6,70 @@
   <meta name="theme-color" content="#f3f1ea">
   <title>Тренувальний вибір</title>
   <style>
-    :root { color-scheme: light; --ink:#19251f; --muted:#718078; --paper:#f3f1ea; --card:#fffefa; --green:#244e3a; --line:#e6e8df; --lime:#d9eea6; }
+    :root { color-scheme: dark; --ink:#f4f7fb; --muted:#9aa7b5; --paper:#05070a; --card:#11161d; --green:#11161d; --line:#26313e; --lime:#55d9ff; --cyan:#55d9ff; }
     * { box-sizing:border-box }
     body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,"Segoe UI",sans-serif; }
     main { width:min(100% - 32px, 680px); margin:0 auto; padding:34px 0 44px; }
     .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:40px; }
-    .brand { display:flex; gap:10px; align-items:center; font-weight:750; letter-spacing:-.03em; }
-    .mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--green); color:white; font-size:18px; }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:750; letter-spacing:-.03em; color:#fff; }
+    .mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--cyan); color:#061017; font-size:18px; }
     .counter { color:var(--muted); font-size:13px; font-weight:650; }
-    .eyebrow { color:#65806d; font-size:12px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; margin-bottom:12px; }
+    .eyebrow { color:var(--cyan); font-size:12px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; margin-bottom:12px; }
     h1 { font-size:clamp(34px,7vw,54px); line-height:1.02; letter-spacing:-.055em; margin:0; max-width:550px; }
     .intro { color:var(--muted); margin:14px 0 28px; line-height:1.6; }
-    .session { background:var(--green); color:#f7f7ef; border-radius:24px; padding:24px; box-shadow:0 14px 35px #183b2b18; }
-    .session-head { display:flex; align-items:start; justify-content:space-between; gap:16px; padding-bottom:20px; border-bottom:1px solid #ffffff30; }
-    .group-label { color:#c8dfb0; font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:750; margin-bottom:8px; }
-    h2 { font-size:23px; letter-spacing:-.035em; margin:0; }
-    .level { flex:none; border:1px solid #ffffff48; border-radius:999px; padding:7px 11px; font-size:12px; }
-    .meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; color:#d4e0d3; font-size:12px; }
+    .session { background:var(--card); color:#f7f7ef; border:1px solid var(--line); border-radius:24px; padding:24px; box-shadow:0 18px 50px #00000055; }
+    .session-head { display:flex; align-items:start; justify-content:space-between; gap:16px; padding-bottom:20px; border-bottom:1px solid #ffffff18; }
+    .group-label { color:var(--cyan); font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:750; margin-bottom:8px; }
+    h2 { font-size:23px; letter-spacing:-.035em; margin:0; font-weight:500; }
+    .level { flex:none; border:1px solid #ffffff30; color:var(--cyan); border-radius:999px; padding:7px 11px; font-size:12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; color:#b7c3cf; font-size:12px; }
     .meta span { background:#ffffff13; border-radius:99px; padding:6px 9px; }
     .exercise-list { list-style:none; margin:8px 0 20px; padding:0; }
-    .exercise { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid #ffffff20; }
-    .number { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#ffffff16; color:#d9eea6; font-weight:750; font-size:13px; }
+    .exercise { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid #ffffff16; }
+    .exercise-visual { display:grid; place-items:center; flex:none; width:88px; height:88px; border-radius:18px; overflow:hidden; background:#18212b; color:var(--cyan); font-size:36px; box-shadow:inset 0 -3px #223341; }
+    .exercise-visual img { width:100%; height:100%; object-fit:contain; }
+    .exercise-visual img + span { display:none; }
+    .number { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#1b2632; color:var(--cyan); font-weight:750; font-size:13px; }
     .exercise-name { flex:1; font-weight:650; }
-    .reps { color:#d4e0d3; font-size:13px; white-space:nowrap; }
+    .reps { color:#b7c3cf; font-size:13px; white-space:nowrap; }
     .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     button { min-height:50px; border:0; border-radius:14px; font:inherit; font-size:14px; font-weight:750; cursor:pointer; transition:transform .15s,filter .15s; }
     button:hover { filter:brightness(1.04); transform:translateY(-1px) }
     button:focus-visible { outline:3px solid #a8cc78; outline-offset:3px }
-    .accept { background:var(--lime); color:#1d3829; }
-    .skip { background:#ffffff14; border:1px solid #ffffff45; color:#f7f7ef; }
-    .message { min-height:24px; margin:14px 0 0; color:#d4e0d3; font-size:13px; text-align:center; }
-    .footer { color:#87938b; font-size:12px; text-align:center; margin-top:20px; }
-    @media(max-width:480px) { main{padding-top:22px}.top{margin-bottom:32px}.session{padding:19px;border-radius:20px}.session-head{gap:8px}h2{font-size:20px}.level{font-size:11px;padding:6px 9px}.exercise{gap:10px}.exercise-name{font-size:14px}.reps{font-size:12px} }
+    .accept { background:var(--cyan); color:#061017; }
+    .skip { background:#ffffff08; border:1px solid #ffffff30; color:#f7f7ef; }
+    .message { min-height:24px; margin:14px 0 0; color:#b7c3cf; font-size:13px; text-align:center; }
+    .footer { color:#667482; font-size:12px; text-align:center; margin-top:20px; }
+    @media(max-width:480px) { main{padding-top:22px}.top{margin-bottom:32px}.session{padding:19px;border-radius:20px}.session-head{gap:8px}h2{font-size:20px}.level{font-size:11px;padding:6px 9px}.exercise{gap:10px}.exercise-visual{width:70px;height:70px;font-size:28px;border-radius:15px}.exercise-name{font-size:14px}.reps{font-size:12px} }
+    /* Minimal mobile-first layout: images first, details reveal while scrolling. */
+    body { background:#1d1d1f; }
+    main { width:min(100%, 560px); padding:0; }
+    .top { display:none; }
+    section[aria-labelledby="title"] { display:none; }
+    .session { height:100svh; max-height:900px; overflow-y:auto; overscroll-behavior:contain; border:0; border-radius:0; padding:28px 28px 34px; background:#fff; color:#171719; box-shadow:none; scrollbar-width:none; }
+    .session::-webkit-scrollbar { display:none; }
+    .session-head { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:center; min-height:64px; padding:0 48px 18px; background:#fff; border:0; }
+    .session-head::before, .session-head::after { position:absolute; top:0; display:grid; place-items:center; width:48px; min-width:48px; height:48px; aspect-ratio:1 / 1; border:1px solid #e4e4e4; border-radius:50%; background:#fff; color:#111; font-size:36px; line-height:1; box-shadow:0 5px 16px #0000000b; }
+    .session-head::before { content:'‹'; left:0; padding-bottom:5px; }
+    .session-head::after { content:'···'; right:0; padding-bottom:14px; font-size:22px; letter-spacing:2px; }
+    .group-label, .level, .meta { display:none; }
+    h2 { font-size:22px; line-height:1.2; text-align:center; letter-spacing:-.03em; font-weight:500; }
+    .exercise-list { margin:0; }
+    .exercise { display:block; padding:0; border-bottom:1px solid #e5e5e5; }
+    .exercise-visual { width:100%; height:255px; border-radius:0; background:#fff; box-shadow:none; color:#111; font-size:42px; }
+    .exercise-visual img { width:100%; height:auto; max-height:255px; object-fit:contain; }
+    .number { display:none; }
+    .exercise-name, .reps { display:block; opacity:0; max-height:0; overflow:hidden; transition:opacity .25s, max-height .25s, padding .25s; }
+    .exercise-name { padding:0 20px; font-size:20px; font-weight:400; }
+    .reps { padding:0 20px; color:#8a8a8f; font-size:17px; }
+    .session.details-visible .exercise-name { opacity:1; max-height:48px; padding-top:16px; }
+    .session.details-visible .reps { opacity:1; max-height:42px; padding-bottom:18px; }
+    .actions { position:sticky; bottom:0; z-index:3; display:flex; justify-content:center; gap:10px; padding-top:18px; background:linear-gradient(#fff0,#fff 24%); }
+    .actions button { min-width:210px; border-radius:999px; }
+    .skip { display:none; }
+    .accept { background:#1288f5; color:#fff; font-size:18px; font-weight:500; }
+    .message { color:#777; }
+    @media(min-width:561px) { .session { margin:20px auto; height:calc(100svh - 40px); max-height:none; border-radius:34px; } }
   </style>
 </head>
 <body>
@@ -51,7 +83,7 @@
       <h1 id="title">обери групу вправ</h1>
     </section>
 
-    <section class="session" aria-live="polite" aria-atomic="true">
+    <section class="session" id="session" aria-live="polite" aria-atomic="true">
       <div class="session-head">
         <div>
           <div class="group-label" id="groupLabel">Група 1</div>
@@ -62,7 +94,7 @@
       </div>
       <ol class="exercise-list" id="exercises"></ol>
       <div class="actions">
-        <button class="accept" id="accept">Обрати цей блок</button>
+        <button class="accept" id="accept">Далі</button>
         <button class="skip" id="skip">Пропустити</button>
       </div>
       <p class="message" id="message" role="status"></p>
@@ -71,21 +103,22 @@
 
   <script>
     const groups = [
-      { name:'Прес · Груди · Ноги', level:'Середній', equipment:'Турнік, гантель або гиря', grip:'Хват: середній', exercises:[['Підйом колін у висі','10'],['Віджимання','15'],['Присідання з гантеллю біля грудей','12']] },
-      { name:'Прес · Спина · Лопатки', level:'Легкий', equipment:'Без обладнання', grip:'Хват: немає', exercises:[['Скручування з піднятими ногами','20'],['Супермен','15'],['Лопаткові віджимання','15']] },
-      { name:'Бічний кор · Груди · Передпліччя', level:'Середній', equipment:'Бруси, легка гантель', grip:'Хват: середній', exercises:[['Бічна планка','30 с на кожен бік'],['Віджимання на брусах','10'],['Зворотні згинання зап’ястя','15']] }
+      { name:'Прес · Груди · Ноги', level:'Середній', equipment:'Турнік, гантель або гиря', grip:'Хват: середній', exercises:[['Підйом колін у висі','10','🧗','assets/hanging-knee-raise.webp'],['Віджимання','15','🤸','assets/push-up.webp'],['Присідання з гантеллю біля грудей','12','🏋️','assets/goblet-squat.webp']] },
+      { name:'Прес · Спина · Лопатки', level:'Легкий', equipment:'Без обладнання', grip:'Хват: немає', exercises:[['Скручування з піднятими ногами','20','🛌','assets/crunch.webp'],['Супермен','15','🦸'],['Лопаткові віджимання','15','🙆']] },
+      { name:'Бічний кор · Груди · Передпліччя', level:'Середній', equipment:'Бруси, легка гантель', grip:'Хват: середній', exercises:[['Бічна планка','30 с на кожен бік','🧘','assets/plank.webp'],['Віджимання на брусах','10','💪','assets/triceps-dip.webp'],['Зворотні згинання зап’ястя','15','✋']] }
     ];
     let current = 0;
     let proposal = 1;
     const $ = id => document.getElementById(id);
     function render() {
       const group = groups[current];
+      $('session')?.classList.remove('details-visible');
       $('groupLabel').textContent = `Група ${current + 1}`;
-      $('groupName').textContent = group.name;
+      $('groupName').textContent = `${current + 1}. ${group.name}`;
       $('level').textContent = group.level;
       $('equipment').textContent = group.equipment;
       $('grip').textContent = group.grip;
-      $('exercises').innerHTML = group.exercises.map(([name,reps],i) => `<li class="exercise"><span class="number">0${i+1}</span><span class="exercise-name">${name}</span><span class="reps">${reps}</span></li>`).join('');
+      $('exercises').innerHTML = group.exercises.map(([name,reps,icon,image],i) => `<li class="exercise"><span class="exercise-visual" role="img" aria-label="Ілюстрація: ${name}">${image ? `<img src="${image}" alt="" onerror="this.remove()">` : ''}<span>${icon}</span></span><span class="number">0${i+1}</span><span class="exercise-name">${name}</span><span class="reps">${reps}</span></li>`).join('');
       $('counter').textContent = `Пропозиція ${proposal}`;
       $('message').textContent = '';
     }
@@ -97,6 +130,9 @@
     }
     $('accept').addEventListener('click', () => next('Блок обрано!'));
     $('skip').addEventListener('click', () => next('Пропозицію пропущено.'));
+    $('session')?.addEventListener('scroll', event => {
+      if (event.currentTarget.scrollTop > 18) event.currentTarget.classList.add('details-visible');
+    });
     render();
   </script>
 </body>
