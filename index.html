@@ -33,8 +33,8 @@
     .exercise-name { flex:1; font-weight:650; }
     .reps { color:#b7c3cf; font-size:13px; white-space:nowrap; }
     .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    button { min-height:50px; border:0; border-radius:14px; font:inherit; font-size:14px; font-weight:750; cursor:pointer; transition:transform .15s,filter .15s; }
-    button:hover { filter:brightness(1.04); transform:translateY(-1px) }
+    button { min-height:50px; border:0; border-radius:14px; font:inherit; font-size:14px; font-weight:750; cursor:pointer; transition:none; }
+    button:hover { filter:none; transform:none }
     button:focus-visible { outline:3px solid #a8cc78; outline-offset:3px }
     .accept { background:var(--cyan); color:#061017; }
     .skip { background:#ffffff08; border:1px solid #ffffff30; color:#f7f7ef; }
@@ -46,30 +46,40 @@
     main { width:min(100%, 560px); padding:0; }
     .top { display:none; }
     section[aria-labelledby="title"] { display:none; }
-    .session { height:100svh; max-height:900px; overflow-y:auto; overscroll-behavior:contain; border:0; border-radius:0; padding:28px 28px 34px; background:#fff; color:#171719; box-shadow:none; scrollbar-width:none; }
+    .session { height:100svh; max-height:900px; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; border:0; border-radius:0; padding:28px 28px 34px; background:#fff; color:#171719; box-shadow:none; scrollbar-width:none; }
     .session::-webkit-scrollbar { display:none; }
     .session-head { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:center; min-height:64px; padding:0 48px 18px; background:#fff; border:0; }
-    .session-head::before, .session-head::after { position:absolute; top:0; display:grid; place-items:center; width:48px; min-width:48px; height:48px; aspect-ratio:1 / 1; border:1px solid #e4e4e4; border-radius:50%; background:#fff; color:#111; font-size:36px; line-height:1; box-shadow:0 5px 16px #0000000b; }
-    .session-head::before { content:'‹'; left:0; padding-bottom:5px; }
-    .session-head::after { content:'···'; right:0; padding-bottom:14px; font-size:22px; letter-spacing:2px; }
+    .back-button { position:absolute; top:0; left:0; display:grid; place-items:center; width:48px; min-width:48px; height:48px; padding:0 0 5px; border:0; border-radius:50%; background:#fff; color:#111; font-size:36px; line-height:1; box-shadow:none; font-weight:300; }
     .group-label, .level, .meta { display:none; }
-    h2 { font-size:22px; line-height:1.2; text-align:center; letter-spacing:-.03em; font-weight:500; }
+    h2 { font-size:18px; line-height:1.25; text-align:center; letter-spacing:-.02em; font-weight:500; }
     .exercise-list { margin:0; }
     .exercise { display:block; padding:0; border-bottom:1px solid #e5e5e5; }
-    .exercise-visual { width:100%; height:255px; border-radius:0; background:#fff; box-shadow:none; color:#111; font-size:42px; }
-    .exercise-visual img { width:100%; height:auto; max-height:255px; object-fit:contain; }
+    .exercise-visual { width:100%; height:205px; border-radius:0; background:#fff; box-shadow:none; color:#111; font-size:42px; }
+    .exercise-visual img { width:100%; height:auto; max-height:205px; object-fit:contain; }
     .number { display:none; }
     .exercise-name, .reps { display:block; opacity:0; max-height:0; overflow:hidden; transition:opacity .25s, max-height .25s, padding .25s; }
-    .exercise-name { padding:0 20px; font-size:20px; font-weight:400; }
-    .reps { padding:0 20px; color:#8a8a8f; font-size:17px; }
-    .session.details-visible .exercise-name { opacity:1; max-height:48px; padding-top:16px; }
-    .session.details-visible .reps { opacity:1; max-height:42px; padding-bottom:18px; }
-    .actions { position:sticky; bottom:0; z-index:3; display:flex; justify-content:center; gap:10px; padding-top:18px; background:linear-gradient(#fff0,#fff 24%); }
-    .actions button { min-width:210px; border-radius:999px; }
+    .exercise-name { padding:0 20px; font-size:16px; line-height:1.35; font-weight:400; }
+    .reps { padding:0 20px; color:#8a8a8f; font-size:14px; line-height:1.3; }
+    .session.details-visible .exercise-name { opacity:1; max-height:none; padding-top:12px; }
+    .session.details-visible .reps { opacity:1; max-height:none; padding-bottom:14px; }
+    .actions { position:sticky; bottom:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding:18px 20px 0; background:linear-gradient(#fff0,#fff 24%); }
+    .actions button { border-radius:999px; }
+    .nav-button { width:64px; min-width:64px; height:64px; min-height:64px; padding:0 0 6px; background:#e9e9eb; color:#111; font-size:42px; font-weight:300; line-height:1; }
+    .actions .accept { min-width:210px; }
     .skip { display:none; }
-    .accept { background:#1288f5; color:#fff; font-size:18px; font-weight:500; }
+    .accept { background:#1288f5; color:#fff; font-size:16px; font-weight:500; }
     .message { color:#777; }
     @media(min-width:561px) { .session { margin:20px auto; height:calc(100svh - 40px); max-height:none; border-radius:34px; } }
+    .sheet-backdrop { position:fixed; inset:0; z-index:10; display:flex; align-items:flex-end; justify-content:center; background:#0000; pointer-events:none; transition:background .2s; }
+    .sheet-backdrop.open { background:#00000045; pointer-events:auto; }
+    .bottom-sheet { width:min(100%,560px); max-height:78svh; overflow:auto; padding:18px 26px 30px; border-radius:34px 34px 0 0; background:#fff; color:#171719; transform:translateY(105%); transition:transform .22s ease; }
+    .sheet-backdrop.open .bottom-sheet { transform:translateY(0); }
+    .sheet-close { min-height:42px; width:42px; border-radius:50%; background:transparent; color:#777; font-size:38px; font-weight:300; line-height:1; }
+    .sheet-image { display:block; width:min(100%,300px); height:220px; object-fit:contain; margin:4px auto 18px; }
+    .sheet-title { margin:0; font-size:22px; font-weight:500; line-height:1.25; }
+    .sheet-reps { margin:4px 0 10px; color:#888; font-size:16px; }
+    .sheet-description { margin:0; color:#777; font-size:16px; line-height:1.45; }
+    .exercise { cursor:pointer; }
   </style>
 </head>
 <body>
@@ -85,6 +95,7 @@
 
     <section class="session" id="session" aria-live="polite" aria-atomic="true">
       <div class="session-head">
+        <button class="back-button" id="back" aria-label="Попередня група">‹</button>
         <div>
           <div class="group-label" id="groupLabel">Група 1</div>
           <h2 id="groupName"></h2>
@@ -94,45 +105,150 @@
       </div>
       <ol class="exercise-list" id="exercises"></ol>
       <div class="actions">
-        <button class="accept" id="accept">Далі</button>
-        <button class="skip" id="skip">Пропустити</button>
+        <button class="nav-button" id="bottomBack" aria-label="Попередня група">‹</button>
+        <button class="accept" id="accept">Випадкова</button>
+        <button class="nav-button" id="bottomNext" aria-label="Наступна група">›</button>
       </div>
       <p class="message" id="message" role="status"></p>
     </section>
   </main>
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+    <article class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-close" id="sheetClose" aria-label="Закрити">×</button>
+      <img class="sheet-image" id="sheetImage" alt="">
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <div class="sheet-reps" id="sheetReps"></div>
+      <p class="sheet-description" id="sheetDescription"></p>
+    </article>
+  </div>
 
   <script>
-    const groups = [
-      { name:'Прес · Груди · Ноги', level:'Середній', equipment:'Турнік, гантель або гиря', grip:'Хват: середній', exercises:[['Підйом колін у висі','10','🧗','hanging-knee-raise.webp'],['Віджимання','15','🤸','push-up.webp'],['Присідання з гантеллю біля грудей','12','🏋️','goblet-squat.webp']] },
-      { name:'Прес · Спина · Лопатки', level:'Легкий', equipment:'Без обладнання', grip:'Хват: немає', exercises:[['Скручування з піднятими ногами','20','🛌','crunch.webp'],['Супермен','15','🦸'],['Лопаткові віджимання','15','🙆']] },
-      { name:'Бічний кор · Груди · Передпліччя', level:'Середній', equipment:'Бруси, легка гантель', grip:'Хват: середній', exercises:[['Бічна планка','30 с на кожен бік','🧘','plank.webp'],['Віджимання на брусах','10','💪','triceps-dip.webp'],['Зворотні згинання зап’ястя','15','✋']] }
+    const imageFiles={'Підйом колін у висі':'hanging-knee-raise.webp','Підйом прямих ніг у висі':'hanging-leg-raise.jpeg','Віджимання':'push-up.webp','Присідання з гантеллю біля грудей':'goblet-squat.webp','Скручування з піднятими ногами':'crunch.webp','Супермен':'superman.jpg','Лопаткові віджимання':'scapular-push-up.jpg','Лопаткові підтягування':'scapular-pull-up.jpg','Бічна планка':'plank.webp','Віджимання на брусах':'triceps-dip.webp','Зворотні згинання зап’ястя':'reverse-wrist-curl.gif','Бічні підйоми таза':'side-hip-raise.jpg','Підйоми на тумбу':'step-up.jpeg','Віджимання з ногами на підвищенні':'feet-elevated-push-up.jpeg','Мертвий жук':'dead-bug.gif','Підйоми на носки на одній нозі':'single-leg-calf-raise.webp','Пронація з гантеллю':'dumbbell-pronation.jpg','Зворотна планка з підйомом ніг':'reverse-plank-with-leg-raise.jpg','Румунська тяга на одній нозі':'single-leg-romanian-deadlift.jpeg','Внутрішня ротація з гантеллю':'dumbbell-internal-rotation.jpg','Зовнішня ротація з гантеллю':'dumbbell-external-rotation.webp','Ривок гантелі':'dumbbell-snatch.jpg','Розведення на TRX':'trx-fly.gif','Зворотні розведення на TRX':'trx-reverse-fly.webp','TRX «Y→T»':'trx-y-to-t-raise.webp','TRX «T»':'trx-t-raise.jpeg','Ролаут на TRX':'trx-rollout.jpg','Передній важіль (варіант «tuck»)':'tuck-front-lever.avif','Віджимання на кільцях':'ring-push-up.webp','Зворотна планка':'reverse-plank.jpg','Ізометричне утримання розгинання зап’ястя':'wrist-extension-isometric-hold.jpeg','Зворотні згинання рук':'reverse-arm-curl.jpg','Птах-собака':'bird-dog.jpg','Гіперекстензія':'back-extension.webp','Двірники':'windshield-wiper.jpeg','Pallof press':'pallof-press.webp','Розгинання рук на блоці':'triceps-pushdown.webp','Face pull':'face-pull.webp','Шраги з гантелями':'barbell-shrug.webp','Жим гантелей над головою':'shoulder-press.webp','Болгарські випади':'bulgarian-split-squat.webp','Болгарські випади (нога на стільці)':'bulgarian-split-squat.webp','Сумо-тяга з гирею або гантеллю':'sumo-deadlift.webp','Жим гантелей лежачи':'dumbbell-bench-press.webp','Жим штанги лежачи':'barbell-bench-press.webp','Станова тяга зі штангою':'barbell-deadlift.webp','Присідання зі штангою':'barbell-squat.webp','Ягодичний місток на одній нозі':'single-leg-glute-bridge.jpg','«Човник»':'hollow-body-hold.jpg','«Скелелаз» у планці':'mountain-climber-plank.avif','«Скелелаз» у планці з коліном до протилежного ліктя':'mountain-climber-plank.avif','Копенгагенська планка':'copenhage-plank.jpeg'};
+    const G=(name,level,equipment,grip,exercises)=>({name,level,equipment,grip,exercises});
+    imageFiles['Віджимання з вузькою постановкою']='narrow-push-up.webp';
+    imageFiles['Розведення на TRX']='trx-t-raise.jpeg';
+    const E=(name,reps,icon)=>[name,reps,icon,imageFiles[name]||''];
+    const groups=[
+      G('Прес · Груди · Ноги','Середній','турнік, гантель або гиря','середній',[E('Підйом колін у висі','10','🧗'),E('Віджимання','15','🤸'),E('Присідання з гантеллю біля грудей','12','🏋️')]),
+      G('Прес · Спина · Лопатки','Легкий','без обладнання','немає',[E('Скручування з піднятими ногами','20','🛌'),E('Супермен','15','🦸'),E('Лопаткові віджимання','15','🙆')]),
+      G('Бічний кор · Груди · Передпліччя','Середній','бруси, легка гантель','середній',[E('Бічна планка','30 с на кожен бік','🧘'),E('Віджимання на брусах','10','💪'),E('Зворотні згинання зап’ястя','15','✋')]),
+      G('Прес · Лопатки · Ноги','Середній','TRX або кільця','середній',[E('Ролаут на TRX','8','〰️'),E('TRX «Y→T»','по 8 кожної літери','🔁'),E('Ягодичний місток на одній нозі','10 на ногу','🦵')]),
+      G('Спина · Груди · Бічний кор','Середній','гантелі, блок або еспандер','низький',[E('Зворотна планка','40 с','↔️'),E('Жим гантелей над головою','12','🏋️'),E('Pallof press','10 на кожен бік','↔️')]),
+      G('Ноги · Лопатки · Прес','Середній','лавка, еспандер або блок, турнік','середній',[E('Болгарські випади','8 на ногу','🦵'),E('Face pull','15','💪'),E('Двірники','6–8','🧗')]),
+      G('Передпліччя · Прес · Ноги','Легкий','гантелі або штанга','середній',[E('Зворотні згинання рук','12','💪'),E('«Човник»','30 с','〰️'),E('Румунська тяга на одній нозі','8 на ногу','🦵')]),
+      G('Груди · Спина · Лопатки','Середній','турнік','середній',[E('Віджимання з вузькою постановкою','12','🤸'),E('Птах-собака','10 на кожен бік','🐕'),E('Лопаткові підтягування','8','🧗')]),
+      G('Бічний кор · Ноги · Груди','Середній','лавка або тумба','немає',[E('Бічні підйоми таза','12 на кожен бік','🧘'),E('Підйоми на тумбу','10 на ногу','🪜'),E('Віджимання з ногами на підвищенні','12','🤸')]),
+      G('Лопатки · Прес · Ноги','Легкий','TRX, сходинка','низький',[E('TRX «T»','12','🔁'),E('Мертвий жук','10 на кожен бік','🪲'),E('Підйоми на носки на одній нозі','15 на ногу','🦶')]),
+      G('Передпліччя · Спина · Груди','Легкий','легка гантель, блок або еспандер','середній',[E('Пронація з гантеллю','15 на руку','✋'),E('Зворотна планка з підйомом ніг','10','↔️'),E('Розгинання рук на блоці','12','💪')]),
+      G('Прес · Ноги · Лопатки','Складний','турнік, гиря або гантелі','високий',[E('Підйом прямих ніг у висі','8','🧗'),E('Сумо-тяга з гирею або гантеллю','12','🏋️'),E('Шраги з гантелями','20','🏋️')]),
+      G('Спина · Груди · Бічний кор','Середній','римський стілець, лавка, гантелі','низький',[E('Гіперекстензія','12','🦸'),E('Жим гантелей лежачи','12','🏋️'),E('Копенгагенська планка','15–20 с на кожен бік','🧘')]),
+      G('Прес · Груди · Ноги','Середній','стілець або лавка','немає',[E('«Скелелаз» у планці з коліном до протилежного ліктя','30 рухів','🏃'),E('Віджимання','15','🤸'),E('Болгарські випади (нога на стільці)','8 на ногу','🦵')]),
+      G('Прес · Груди · Ноги (просунутий)','Складний','кільця','високий',[E('Передній важіль (варіант «tuck»)','4 повтори з утриманням 2–3 с','〰️'),E('Віджимання на кільцях','10','🤸'),E('Ягодичний місток на одній нозі','12 на ногу','🦵')]),
+      G('Передпліччя · Прес · Лопатки','Легкий','легкі гантелі','середній',[E('Ізометричне утримання розгинання зап’ястя','45 с','✋'),E('Скручування з піднятими ногами','25','🛌'),E('Зовнішня ротація з гантеллю','15 на руку','💪')]),
+      G('Ноги · Лопатки · Бічний кор','Середній','гантель','середній',[E('Ривок гантелі','6 на руку','🏋️'),E('Лопаткові віджимання','15','🙆'),E('Бічна планка','30 с на кожен бік','🧘')]),
+      G('Прес · Груди','Середній','турнік','середній',[E('Підйом колін у висі','12','🧗'),E('Віджимання','20','🤸')]),
+      G('Прес · Ноги','Складний','турнік, лавка','середній',[E('Двірники','8','🧗'),E('Болгарські випади','8 на ногу','🦵')]),
+      G('Груди · Ноги','Середній','гантелі','низький',[E('Жим гантелей над головою','12','🏋️'),E('Присідання з гантеллю біля грудей','15','🏋️')]),
+      G('Бічний кор · Лопатки','Легкий','TRX','середній',[E('Бічна планка','30 с на кожен бік','🧘'),E('TRX «Y→T»','по 8 кожної літери','🔁')]),
+      G('Спина · Груди','Середній','бруси','середній',[E('Зворотна планка','40 с','↔️'),E('Віджимання на брусах','10','💪')]),
+      G('Передпліччя · Прес','Легкий','легка гантель','середній',[E('Зворотні згинання зап’ястя','20','✋'),E('Скручування з піднятими ногами','25','🛌')]),
+      G('Лопатки · Ноги','Середній','легка гантель, гантель або гиря','середній',[E('Внутрішня ротація з гантеллю','15 на руку','💪'),E('Румунська тяга на одній нозі','8 на ногу','🦵')]),
+      G('Спина · Прес','Легкий','без обладнання','немає',[E('Супермен','15','🦸'),E('«Скелелаз» у планці','20 рухів','🏃')]),
+      G('Бічний кор · Груди','Середній','еспандер або блок, гантелі, лавка','низький',[E('Pallof press','10 на кожен бік','↔️'),E('Жим гантелей лежачи','12','🏋️')]),
+      G('Передпліччя · Ноги','Легкий','гантелі, тумба','середній',[E('Зворотні згинання рук','12','💪'),E('Підйоми на тумбу','10 на ногу','🪜')]),
+      G('Лопатки · Прес','Складний','TRX','середній',[E('Зворотні розведення на TRX','12','🔁'),E('Ролаут на TRX','8','〰️')]),
+      G('Груди · Бічний кор','Середній','TRX','середній',[E('Розведення на TRX','10','🔁'),E('Бічні підйоми таза','12 на кожен бік','🧘')]),
+      G('Ноги · Бічний кор (важкий)','Складний','штанга, візьми ремені','високий',[E('Станова тяга зі штангою','5','🏋️'),E('Бічна планка','30 с на кожен бік','🧘')]),
+      G('Ноги · Груди (важкий)','Складний','штанга, гантелі, лавка','середній',[E('Присідання зі штангою','6–8','🏋️'),E('Жим гантелей лежачи','12','🏋️')]),
+      G('Груди · Лопатки · Прес','Середній','штанга, лавка зі стійками, еспандер або блок','низький',[E('Жим штанги лежачи','10–12','🏋️'),E('Face pull','15','💪'),E('Мертвий жук','10 на кожен бік','🪲')]),
+      G('Передпліччя · Спина','Легкий','легка гантель','середній',[E('Пронація з гантеллю','15 на руку','✋'),E('Птах-собака','10 на кожен бік','🐕')])
     ];
+    const descriptions={
+      'Підйом колін у висі':'Вис на турніку прямими руками; без розгойдування підтягни коліна до грудей і повільно опусти. Складніше: підйом прямих ніг.',
+      'Підйом прямих ніг у висі':'Вис на турніку й піднімай прямі ноги до 90° або вище, без розгойдування. Легше — зігнути коліна.',
+      'Скручування з піднятими ногами':'Лежачи на спині, тримай ноги піднятими й зігнутими на 90°. Скручуванням відірви лопатки від підлоги, не тягни шию.',
+      'Супермен':'Лежачи на животі, одночасно підніми руки й ноги, утримай 1–2 секунди та повільно опусти.',
+      'Бічна планка':'Упор на лікоть і бічний край стопи, тіло в одну лінію, таз піднятий. Легше — виконувати з колін.',
+      'Віджимання':'Тримай тіло в прямій лінії, опускай груди до підлоги та відштовхуйся, не розводячи лікті прямо в боки.',
+      'Віджимання на брусах':'Тримай корпус над брусами, опускайся зі стабільними плечима й ліктями назад, потім витискай себе вгору.',
+      'Присідання з гантеллю біля грудей':'Тримай гантель або гирю двома руками біля грудей, присідай із прямою спиною та вставай через всю стопу.',
+      'Ягодичний місток на одній нозі':'Лежачи на спині, одна стопа на підлозі, інша нога пряма вгору. Піднімай таз, стискаючи сідниці.',
+      'Румунська тяга на одній нозі':'Стоячи на одній нозі, нахиляй корпус уперед із прямою спиною, відводячи іншу ногу назад.',
+      'Птах-собака':'На чотирьох витягни протилежні руку й ногу в одну лінію зі спиною. Утримайся та не перекошуй таз.',
+      'Мертвий жук':'Лежачи на спині, повільно опускай протилежні руку й ногу, тримаючи поперек притиснутим до підлоги.',
+      '«Човник»':'Притисни поперек до підлоги, підніми плечі й ноги над підлогою та утримуй положення. Легше — зігни коліна.',
+      'Двірники':'У висі або лежачи повільно переміщуй прямі ноги з боку в бік, контролюючи поперек і амплітуду.',
+      'Копенгагенська планка':'У бічній планці поклади верхню ногу на лавку й піднімай або утримуй таз. Легше — опора коліном.',
+      'Жим гантелей над головою':'Жми гантелі від плечей угору, тримаючи корпус стабільним і не прогинаючи поперек.',
+      'Жим гантелей лежачи':'Лежачи на лавці, опускай гантелі до рівня грудей і витискай їх угору контрольованим рухом.',
+      'Жим штанги лежачи':'Лежачи на лавці, опускай штангу до грудей і витискай її вгору, зберігаючи стабільні лопатки.',
+      'Болгарські випади':'Задня нога на лавці, присідай на передній нозі, тримаючи коліно над стопою.',
+      'Підйоми на тумбу':'Постав одну ногу на лавку або тумбу, підніми тіло та контрольовано спустися назад.'
+    };
     let current = 0;
     let proposal = 1;
     const $ = id => document.getElementById(id);
     function render() {
       const group = groups[current];
       $('session')?.classList.remove('details-visible');
+      $('session')?.classList.toggle('short-group', group.exercises.length < 3);
       $('groupLabel').textContent = `Група ${current + 1}`;
       $('groupName').textContent = `${current + 1}. ${group.name}`;
       $('level').textContent = group.level;
       $('equipment').textContent = group.equipment;
       $('grip').textContent = group.grip;
-      $('exercises').innerHTML = group.exercises.map(([name,reps,icon,image],i) => `<li class="exercise"><span class="exercise-visual" role="img" aria-label="Ілюстрація: ${name}">${image ? `<img src="${image}" alt="" onerror="this.remove()">` : ''}<span>${icon}</span></span><span class="number">0${i+1}</span><span class="exercise-name">${name}</span><span class="reps">${reps}</span></li>`).join('');
+      $('exercises').innerHTML = group.exercises.map(([name,reps,icon,image],i) => `<li class="exercise" data-name="${name}"><span class="exercise-visual" role="img" aria-label="Ілюстрація: ${name}">${image ? `<img src="${image}" alt="" onerror="this.remove()">` : ''}<span>${icon}</span></span><span class="number">0${i+1}</span><span class="exercise-name">${name}</span><span class="reps">${reps}</span></li>`).join('');
       $('counter').textContent = `Пропозиція ${proposal}`;
       $('message').textContent = '';
     }
     function next(message) {
       $('message').textContent = message;
-      current = (current + 1) % groups.length;
+      const options = groups.map((_, i) => i).filter(i => i !== current);
+      current = options[Math.floor(Math.random() * options.length)];
       proposal++;
-      window.setTimeout(render, 450);
+      render();
     }
     $('accept').addEventListener('click', () => next('Блок обрано!'));
-    $('skip').addEventListener('click', () => next('Пропозицію пропущено.'));
+    $('bottomBack').addEventListener('click', () => {
+      current = (current - 1 + groups.length) % groups.length;
+      proposal++;
+      render();
+    });
+    $('bottomNext').addEventListener('click', () => {
+      current = (current + 1) % groups.length;
+      proposal++;
+      render();
+    });
+    $('back').addEventListener('click', () => {
+      current = (current - 1 + groups.length) % groups.length;
+      proposal++;
+      render();
+    });
     $('session')?.addEventListener('scroll', event => {
       if (event.currentTarget.scrollTop > 18) event.currentTarget.classList.add('details-visible');
     });
+    const revealDetails = () => $('session')?.classList.add('details-visible');
+    $('session')?.addEventListener('wheel', revealDetails, {passive:true});
+    $('session')?.addEventListener('touchmove', revealDetails, {passive:true});
+    const backdrop=$('sheetBackdrop');
+    $('exercises').addEventListener('click', event => {
+      const item=event.target.closest('.exercise');
+      if(!item) return;
+      const name=item.dataset.name;
+      const exercise=groups[current].exercises.find(([title])=>title===name);
+      if(!exercise) return;
+      const [, reps,, image]=exercise;
+      $('sheetTitle').textContent=name;
+      $('sheetReps').textContent=reps;
+      $('sheetDescription').textContent=descriptions[name] || 'Виконуй вправу повільно й контрольовано, зберігаючи правильну техніку.';
+      $('sheetImage').src=image || '';
+      $('sheetImage').alt=`Ілюстрація: ${name}`;
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden','false');
+    });
+    function closeSheet(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');}
+    $('sheetClose').addEventListener('click',closeSheet);
+    backdrop.addEventListener('click',event=>{if(event.target===backdrop) closeSheet();});
     render();
   </script>
 </body>
