@@ -106,7 +106,7 @@
       <ol class="exercise-list" id="exercises"></ol>
       <div class="actions">
         <button class="nav-button" id="bottomBack" aria-label="Попередня група">‹</button>
-        <button class="accept" id="accept">Випадкова</button>
+        <button class="accept" id="accept">Випадкові</button>
         <button class="nav-button" id="bottomNext" aria-label="Наступна група">›</button>
       </div>
       <p class="message" id="message" role="status"></p>
@@ -127,6 +127,14 @@
     const G=(name,level,equipment,grip,exercises)=>({name,level,equipment,grip,exercises});
     imageFiles['Віджимання з вузькою постановкою']='narrow-push-up.webp';
     imageFiles['Розведення на TRX']='trx-t-raise.jpeg';
+    imageFiles['Віджимання з вузькою постановкою']='narrow-push-up.jpeg';
+    imageFiles['Лопаткові підтягування']='scapular-pull-up.webp';
+    imageFiles['Віджимання на кільцях']='ring-push-up.png';
+    imageFiles['Розгинання рук на блоці']='triceps-pushdown.png';
+    imageFiles['Ягодичний місток на одній нозі']='single-leg-glute-bridge.png';
+    imageFiles['Супермен']='superman.png';
+    imageFiles['Передній важіль (варіант «tuck»)']='tuck-front-lever.png';
+    imageFiles['Бічна планка']='side-plank.jpg';
     const E=(name,reps,icon)=>[name,reps,icon,imageFiles[name]||''];
     const groups=[
       G('Прес · Груди · Ноги','Середній','турнік, гантель або гиря','середній',[E('Підйом колін у висі','10','🧗'),E('Віджимання','15','🤸'),E('Присідання з гантеллю біля грудей','12','🏋️')]),
